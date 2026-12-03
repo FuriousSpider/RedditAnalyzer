@@ -24,6 +24,33 @@ function(add_redditanalyzer_test test_name source_file)
     )
 endfunction()
 
+function(add_redditanalyzer_cli_test test_name source_file)
+    set(test_target "redditanalyzer_${test_name}_tests")
+
+    add_executable(
+        ${test_target}
+        ${source_file}
+        "${PROJECT_SOURCE_DIR}/src/cli/args.c"
+    )
+
+    target_link_libraries(
+        ${test_target}
+        PRIVATE
+            redditanalyzer_core
+    )
+
+    target_compile_features(
+        ${test_target}
+        PRIVATE
+            c_std_17
+    )
+
+    add_test(
+        NAME "redditanalyzer_${test_name}"
+        COMMAND ${test_target}
+    )
+endfunction()
+
 function(add_redditanalyzer_http_test test_name source_file)
     set(test_target "redditanalyzer_${test_name}_tests")
 
@@ -160,6 +187,11 @@ add_redditanalyzer_json_test(
 add_redditanalyzer_json_test(
     post_list_parser
     unit/test_post_list_parser.c
+)
+
+add_redditanalyzer_cli_test(
+    cli_args
+    unit/test_cli_args.c
 )
 
 set_tests_properties(

@@ -237,6 +237,7 @@ target_compile_features(
 
 add_executable(redditanalyzer
     src/main.c
+    src/cli/args.c
 )
 
 target_link_libraries(
